@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <title>حاسبة ازالة الصفرين - عمار غياث</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Tajawal:wght@300;400;500;700&display=swap');
+        * { -webkit-tap-highlight-color: transparent; }
+        body { font-family: 'Tajawal', sans-serif; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); min-height: 100vh; margin: 0; padding: 0; }
+        .mobile-container { max-width: 480px; margin: 0 auto; min-height: 100vh; padding: 0.75rem; }
+        .calculator-card { background: rgba(255, 255, 255, 0.98); backdrop-filter: blur(10px); border-radius: 1.5rem; box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25); overflow: hidden; }
+        .calc-input { background: #f8fafc; border: 2px solid #e2e8f0; border-radius: 0.75rem; transition: all 0.2s ease; text-align: right; font-size: 1.25rem; padding: 1rem; width: 100%; box-sizing: border-box; }
+        .calc-input:focus { border-color: #3b82f6; outline: none; box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1); }
+        .calc-button { background: linear-gradient(135deg, #3b82f6 0%, #1d4ed8 100%); color: white; border: none; border-radius: 0.75rem; padding: 1rem 2rem; font-size: 1.125rem; font-weight: 600; transition: all 0.2s ease; box-shadow: 0 10px 25px -5px rgba(59, 130, 246, 0.3); width: 100%; cursor: pointer; }
+        .calc-button:hover { transform: translateY(-2px); box-shadow: 0 15px 35px -5px rgba(59, 130, 246, 0.4); }
+        .calc-button:active { transform: scale(0.98); box-shadow: 0 5px 15px -3px rgba(59, 130, 246, 0.3); }
+        .result-display { background: linear-gradient(135deg, #f1f5f9 0%, #e2e8f0 100%); border-radius: 0.75rem; padding: 1.5rem; text-align: right; min-height: 80px; display: flex; align-items: center; justify-content: flex-end; margin: 1rem 0; border: 2px solid #e2e8f0; }
+        .result-number { font-size: 2rem; font-weight: 700; color: #1e40af; font-variant-numeric: tabular-nums; }
+        .action-button { background: linear-gradient(135deg, #6366f1 0%, #4f46e5 100%); color: white; border: none; border-radius: 0.75rem; padding: 0.75rem 1.25rem; font-weight: 500; transition: all 0.2s ease; cursor: pointer; flex: 1; margin: 0.25rem; }
+        .action-button:hover { transform: translateY(-2px); box-shadow: 0 8px 20px -5px rgba(99, 102, 241, 0.4); }
+        .action-button:active { transform: scale(0.95); }
+        .clear-button { background: linear-gradient(135deg, #ef4444 0%, #dc2626 100%); }
+        .copy-button { background: linear-gradient(135deg, #3b82f6 0%, #1d4ed8 100%); }
+        .example-item { background: #f8fafc; border-radius: 0.5rem; padding: 0.5rem 0.75rem; margin: 0.25rem 0; font-size: 0.875rem; color: #64748b; }
+        .section-title { font-size: 0.875rem; font-weight: 600; color: #374151; margin-bottom: 0.5rem; display: flex; align-items: center; justify-content: center; }
+    </style>
+</head>
+<body>
+    <div class="mobile-container">
+        <div class="calculator-card p-4">
+            <!-- Header -->
+            <div class="text-center mb-4">
+                <div class="flex items-center justify-center mb-2">
+                    <i class="fas fa-calculator text-3xl text-blue-600"></i>
+                </div>
+                <h1 class="text-xl font-bold text-gray-800 mb-1">حاسبة ازالة الصفرين</h1>
+                <p class="text-sm text-gray-600">
+                    <span class="text-green-600 font-medium">بواسطة عمار غياث</span>
+                </p>
+            </div>
+            
+            <!-- Centered Input and Button -->
+            <div class="flex flex-col items-center mb-4">
+                <div class="w-full mb-3">
+                    <label class="section-title">
+                        <i class="fas fa-keyboard mr-1"></i>
+                        أدخل الرقم بالعملة السورية القديمة 
+                    </label>
+                    <input 
+                        type="number" 
+                        id="numberInput" 
+                        placeholder="مثال: 15،000"
+                        class="calc-input"
+                        step="any"
+                    >
+                </div>
+                
+                <button 
+                    id="calculateBtn"
+                    class="calc-button"
+                >
+                    <i class="fas fa-calculator mr-2"></i>
+                    احسب الناتج
+                </button>
+            </div>
+            
+            <!-- Results -->
+            <div class="mb-4">
+                <div class="result-display">
+                    <div id="resultDisplay" class="result-number">
+                        سيظهر الناتج هنا...بالعملة السورية الجديدة 
+                    </div>
+                </div>
+                
+                <div class="bg-gray-50 rounded-lg p-3 text-center">
+                    <div id="detailsDisplay" class="text-sm text-gray-600">
+                        سيظهر التفاصيل هنا...
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Action Buttons -->
+            <div class="grid grid-cols-2 gap-2 mb-4">
+                <button 
+                    id="clearBtn"
+                    class="action-button clear-button"
+                >
+                    <i class="fas fa-eraser mr-1"></i>
+                    مسح
+                </button>
+                <button 
+                    id="copyBtn"
+                    class="action-button copy-button"
+                >
+                    <i class="fas fa-copy mr-1"></i>
+                    نسخ
+                </button>
+            </div>
+            
+            <!-- Examples -->
+            <div>
+                <h3 class="section-title">
+                    <i class="fas fa-lightbulb mr-1"></i>
+                    أمثلة:
+                </h3>
+                <div class="space-y-1">
+                    <div class="example-item">•  1,000→ 10.00</div>
+                    <div class="example-item">• 2,500 → 25.00</div>
+                    <div class="example-item">• 5,000 → 50.00</div>
+                    <div class="example-item">• 10,000 → 100.00</div>
+<div class="example-item">• 20,000 → 200.00</div>
+
+<div class="example-item">• 50,000→ 500.00</div>
+
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Get all interactive elements
+        const calculateBtn = document.getElementById('calculateBtn');
+        const clearBtn = document.getElementById('clearBtn');
+        const copyBtn = document.getElementById('copyBtn');
+        const numberInput = document.getElementById('numberInput');
+        
+        // Calculate result
+        function calculateResult() {
+            const resultDisplay = document.getElementById('resultDisplay');
+            const detailsDisplay = document.getElementById('detailsDisplay');
+            
+            const inputValue = parseFloat(numberInput.value);
+            
+            if (isNaN(inputValue)) {
+                resultDisplay.textContent = 'يرجى إدخال رقم صالح';
+                detailsDisplay.textContent = '';
+                return;
+            }
+            
+            // Calculate result (divide by 100)
+            const result = inputValue / 100;
+            
+            // Display result with thousand separators
+            const formattedResult = result.toFixed(2).toString().replace(/\B(?=(\d{3})+(?!\d))/g, ",");
+            resultDisplay.textContent = formattedResult;
+            
+            // Display details
+            const details = `الرقم الأصلي: ${inputValue.toFixed(2)} ÷ 100 = ${formattedResult}`;
+            detailsDisplay.textContent = details;
+            
+            showNotification('تم حساب النتيجة بنجاح');
+        }
+        
+        // Clear all fields
+        function clearAll() {
+            numberInput.value = '';
+            document.getElementById('resultDisplay').textContent = 'سيظهر الناتج هنا...';
+            document.getElementById('detailsDisplay').textContent = 'سيظهر التفاصيل هنا...';
+            showNotification('تم مسح الحقول');
+        }
+        
+        // Copy result to clipboard
+        function copyResult() {
+            const resultDisplay = document.getElementById('resultDisplay');
+            const result = resultDisplay.textContent;
+            
+            if (result !== 'سيظهر الناتج هنا...') {
+                navigator.clipboard.writeText(result).then(() => {
+                    showNotification('تم نسخ النتيجة إلى الحافظة');
+                }).catch(() => {
+                    fallbackCopyTextToClipboard(result);
+                });
+            } else {
+                showNotification('لا يوجد نتيجة للنسخ');
+            }
+        }
+        
+        // Fallback for clipboard
+        function fallbackCopyTextToClipboard(text) {
+            const textArea = document.createElement("textarea");
+            textArea.value = text;
+            document.body.appendChild(textArea);
+            textArea.focus();
+            textArea.select();
+            
+            try {
+                document.execCommand('copy');
+                showNotification('تم نسخ النتيجة إلى الحافظة');
+            } catch (err) {
+                showNotification('فشل في النسخ');
+            }
+            
+            document.body.removeChild(textArea);
+        }
+        
+        // Show notification
+        function showNotification(message) {
+            const notification = document.createElement('div');
+            notification.className = 'notification fixed top-1rem left-1/2 transform -translate-x-1/2 bg-green-600 text-white px-4 py-2 rounded-lg font-weight-500 z-50';
+            notification.textContent = message;
+            document.body.appendChild(notification);
+            
+            setTimeout(() => {
+                notification.remove();
+            }, 3000);
+        }
+        
+        // Event listeners for buttons
+        calculateBtn.addEventListener('click', calculateResult);
+        clearBtn.addEventListener('click', clearAll);
+        copyBtn.addEventListener('click', copyResult);
+        
+        // Handle Enter key
+        numberInput.addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') {
+                calculateResult();
+            }
+        });
+        
+        // Initialize
+        document.addEventListener('DOMContentLoaded', function() {
+            showNotification('مرحباً بك في حاسبة ازالة الصفرين');
+        });
+    </script>
+</body>
+</html>
